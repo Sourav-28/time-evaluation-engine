@@ -88,6 +88,15 @@ class DayInfoTest {
     }
 
     @Test
+    void rejectsExpectedDurationWithNanoseconds() {
+        ValidationException e = assertThrows(ValidationException.class,
+                () -> new DayInfo(MONDAY, DayOfWeek.MONDAY, false,
+                        Duration.ofHours(8).plusNanos(1), OFFICE_HOURS));
+
+        assertTrue(e.getMessage().contains("whole number of minutes"), e.getMessage());
+    }
+
+    @Test
     void rejectsPositiveExpectedDurationWithoutWindow() {
         ValidationException e = assertThrows(ValidationException.class,
                 () -> new DayInfo(MONDAY, DayOfWeek.MONDAY, false, Duration.ofHours(8), null));
