@@ -17,6 +17,14 @@ public final class Require {
         return value;
     }
 
+    public static String nonBlank(String value, String field) {
+        present(value, field);
+        if (value.isBlank()) {
+            throw new ValidationException(field + " must not be blank");
+        }
+        return value;
+    }
+
     /**
      * Requires a list without null elements and returns an unmodifiable copy of it.
      */
