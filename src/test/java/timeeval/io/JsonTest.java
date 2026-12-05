@@ -259,6 +259,21 @@ class JsonTest {
     }
 
     @Test
+    void acceptsOnlyStringThresholds() {
+        String expected = "{ \"name\": \"WAGE_B\", \"period\": \"DAY\", \"calc\": { \"type\": \"excess\", \"of\": \"WAGE_A\", \"threshold\": %s } }";
+
+        assertEquals(new Excess("WAGE_A", Threshold.EXPECTED),
+                Json.parseRules(rulesWith(ATTENDANCE_RULE, expected.formatted("\"EXPECTED\""))).wages().get(1).calc());
+        assertEquals(new Excess("WAGE_A", new Threshold(Duration.ofHours(8))),
+                Json.parseRules(rulesWith(ATTENDANCE_RULE, expected.formatted("\"PT8H\""))).wages().get(1).calc());
+
+        for (String objectForm : List.of("{}", "{ \"fixed\": null }", "{ \"fixed\": \"PT8H\" }")) {
+            String error = rulesError(rulesWith(ATTENDANCE_RULE, expected.formatted(objectForm)));
+            assertTrue(error.startsWith("wages[1].calc.threshold: "), error);
+        }
+    }
+
+    @Test
     void reportsCrossRuleErrors() {
         String error = rulesError(rulesWith(
                 "{ \"name\": \"WAGE_B\", \"period\": \"DAY\", \"calc\": { \"type\": \"ref\", \"of\": \"WAGE_A\" } }",

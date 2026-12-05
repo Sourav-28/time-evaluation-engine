@@ -17,6 +17,7 @@ public record Threshold(Duration fixed) {
     public static final Threshold EXPECTED = new Threshold(null);
     private static final String EXPECTED_KEYWORD = "EXPECTED";
 
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public Threshold {
         if (fixed != null) {
             Require.nonNegativeMinutes(fixed, "threshold");
