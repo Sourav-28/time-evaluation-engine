@@ -1,6 +1,7 @@
 package timeeval.calc;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 import timeeval.Require;
 import timeeval.domain.Period;
@@ -25,5 +26,20 @@ public record Sum(String of) implements Calc {
         return Optional.of(context.lookupDays(of, period).stream()
                 .flatMap(Optional::stream)
                 .reduce(Duration.ZERO, Duration::plus));
+    }
+
+    @Override
+    public List<String> references() {
+        return List.of(of);
+    }
+
+    @Override
+    public boolean supports(PeriodType rulePeriod) {
+        return rulePeriod != PeriodType.DAY;
+    }
+
+    @Override
+    public PeriodType referencePeriod(PeriodType rulePeriod) {
+        return PeriodType.DAY;
     }
 }

@@ -1,5 +1,6 @@
 package timeeval.calc;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import java.time.Duration;
 import java.time.format.DateTimeParseException;
 import timeeval.Require;
@@ -23,6 +24,7 @@ public record Threshold(Duration fixed) {
     }
 
     /** Parses {@code EXPECTED} or an ISO-8601 duration such as {@code PT8H}. */
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static Threshold parse(String text) {
         Require.present(text, "threshold");
         if (text.equals(EXPECTED_KEYWORD)) {

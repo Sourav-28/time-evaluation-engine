@@ -3,6 +3,7 @@ package timeeval.calc;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import timeeval.Require;
 import timeeval.ValidationException;
 import timeeval.domain.Period;
@@ -34,5 +35,10 @@ public record Subtract(String from, List<String> minus) implements Calc {
             Duration remaining = value.minus(deductions);
             return remaining.isNegative() ? Duration.ZERO : remaining;
         });
+    }
+
+    @Override
+    public List<String> references() {
+        return Stream.concat(Stream.of(from), minus.stream()).toList();
     }
 }

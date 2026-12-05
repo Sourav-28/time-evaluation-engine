@@ -1,6 +1,7 @@
 package timeeval.calc;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 import timeeval.Require;
 import timeeval.domain.Period;
@@ -19,5 +20,10 @@ public record Excess(String of, Threshold threshold) implements Calc {
         Duration limit = threshold.resolve(period, context);
         return context.lookup(of, period)
                 .map(value -> value.compareTo(limit) > 0 ? value.minus(limit) : Duration.ZERO);
+    }
+
+    @Override
+    public List<String> references() {
+        return List.of(of);
     }
 }

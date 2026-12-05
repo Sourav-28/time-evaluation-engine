@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.Optional;
 import timeeval.domain.AttendanceInterval;
 import timeeval.domain.Period;
+import timeeval.domain.PeriodType;
 import timeeval.domain.TimeWindow;
 import timeeval.engine.EvaluationContext;
 
@@ -19,5 +20,10 @@ public record OutsideWindow() implements Calc {
             outside = outside.plus(interval.duration().minus(inside));
         }
         return Optional.of(outside);
+    }
+
+    @Override
+    public boolean supports(PeriodType rulePeriod) {
+        return rulePeriod == PeriodType.DAY;
     }
 }
