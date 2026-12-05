@@ -3,6 +3,7 @@ package timeeval.domain;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.junit.jupiter.api.Test;
@@ -52,5 +53,21 @@ class AttendanceIntervalTest {
     void rejectsEndWithNanoseconds() {
         assertThrows(ValidationException.class,
                 () -> new AttendanceInterval(MONDAY, LocalTime.of(7, 0), LocalTime.of(11, 0, 0, 1)));
+    }
+
+    @Test
+    void durationOfWholeHours() {
+        AttendanceInterval interval =
+                new AttendanceInterval(MONDAY, LocalTime.of(7, 0), LocalTime.of(11, 0));
+
+        assertEquals(Duration.ofHours(4), interval.duration());
+    }
+
+    @Test
+    void durationWithMinutePrecision() {
+        AttendanceInterval interval =
+                new AttendanceInterval(MONDAY, LocalTime.of(7, 47), LocalTime.of(16, 13));
+
+        assertEquals(Duration.ofHours(8).plusMinutes(26), interval.duration());
     }
 }
