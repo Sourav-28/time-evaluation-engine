@@ -1,0 +1,25 @@
+{
+  "wages": [
+    {
+      "name": "ATTENDANCE",
+      "period": "DAY",
+      "emit": false,
+      "calc": { "type": "attendance" }
+    },
+    {
+      "name": "ATTENDANCE_WEEK",
+      "period": "WEEK",
+      "calc": { "type": "sum", "of": "ATTENDANCE" }
+    },
+    {
+      "name": "ATTENDANCE_MONTH",
+      "period": "MONTH",
+      "calc": { "type": "sum", "of": "ATTENDANCE" }
+    },
+    {
+      "name": "OVERTIME_MONTH",
+      "period": "MONTH",
+      "calc": { "type": "excess", "of": "ATTENDANCE_MONTH", "threshold": "EXPECTED" }
+    }
+  ]
+}

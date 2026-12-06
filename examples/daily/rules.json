@@ -1,0 +1,31 @@
+{
+  "wages": [
+    {
+      "name": "ATTENDANCE",
+      "period": "DAY",
+      "calc": { "type": "attendance" }
+    },
+    {
+      "name": "OVERTIME_DAILY",
+      "period": "DAY",
+      "calc": { "type": "excess", "of": "ATTENDANCE", "threshold": "EXPECTED" }
+    },
+    {
+      "name": "OUTSIDE_WINDOW",
+      "period": "DAY",
+      "calc": { "type": "outsideWindow" }
+    },
+    {
+      "name": "HOLIDAY_WORK",
+      "period": "DAY",
+      "when": { "publicHoliday": true },
+      "calc": { "type": "ref", "of": "ATTENDANCE" }
+    },
+    {
+      "name": "SUNDAY_WORK",
+      "period": "DAY",
+      "when": { "weekdays": ["SUNDAY"], "publicHoliday": false },
+      "calc": { "type": "ref", "of": "ATTENDANCE" }
+    }
+  ]
+}

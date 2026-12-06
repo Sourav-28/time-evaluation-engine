@@ -1,0 +1,28 @@
+{
+  "days": [
+    { "date": "2026-12-14", "weekday": "MONDAY", "publicHoliday": false, "expectedDuration": "PT8H",
+      "expectedWindow": { "start": "08:00", "end": "17:00" } },
+    { "date": "2026-12-15", "weekday": "TUESDAY", "publicHoliday": false, "expectedDuration": "PT8H",
+      "expectedWindow": { "start": "08:00", "end": "17:00" } },
+    { "date": "2026-12-16", "weekday": "WEDNESDAY", "publicHoliday": false, "expectedDuration": "PT6H",
+      "expectedWindow": { "start": "08:00", "end": "14:00" } },
+    { "date": "2026-12-17", "weekday": "THURSDAY", "publicHoliday": false, "expectedDuration": "PT8H",
+      "expectedWindow": { "start": "08:00", "end": "17:00" } },
+    { "date": "2026-12-18", "weekday": "FRIDAY", "publicHoliday": false, "expectedDuration": "PT8H",
+      "expectedWindow": { "start": "08:00", "end": "17:00" } },
+    { "date": "2026-12-20", "weekday": "SUNDAY", "publicHoliday": false, "expectedDuration": "PT0S" },
+    { "date": "2026-12-25", "weekday": "FRIDAY", "publicHoliday": true, "expectedDuration": "PT0S" },
+    { "date": "2027-03-28", "weekday": "SUNDAY", "publicHoliday": true, "expectedDuration": "PT0S" }
+  ],
+  "intervals": [
+    { "date": "2026-12-14", "start": "07:00", "end": "11:00" },
+    { "date": "2026-12-14", "start": "12:00", "end": "16:30" },
+    { "date": "2026-12-15", "start": "07:47", "end": "12:00" },
+    { "date": "2026-12-15", "start": "12:30", "end": "16:13" },
+    { "date": "2026-12-16", "start": "08:00", "end": "15:00" },
+    { "date": "2026-12-17", "start": "18:00", "end": "20:00" },
+    { "date": "2026-12-20", "start": "10:00", "end": "14:00" },
+    { "date": "2026-12-25", "start": "09:00", "end": "12:00" },
+    { "date": "2027-03-28", "start": "09:00", "end": "13:00" }
+  ]
+}

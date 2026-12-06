@@ -91,6 +91,12 @@ class JsonTest {
     }
 
     @Test
+    void toleratesLeadingByteOrderMark() {
+        assertEquals(2, Json.parseInput("﻿" + INPUT).days().size());
+        assertEquals(1, Json.parseRules("﻿" + rulesWith(ATTENDANCE_RULE)).wages().size());
+    }
+
+    @Test
     void parsesInputWithIsoValues() {
         EvaluationInput input = Json.parseInput(INPUT);
         LocalDate monday = LocalDate.of(2026, 12, 14);

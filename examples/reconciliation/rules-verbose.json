@@ -1,0 +1,39 @@
+{
+  "wages": [
+    {
+      "name": "ATTENDANCE",
+      "period": "DAY",
+      "emit": true,
+      "calc": { "type": "attendance" }
+    },
+    {
+      "name": "OVERTIME_DAILY",
+      "period": "DAY",
+      "when": { "weekdays": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"] },
+      "calc": { "type": "excess", "of": "ATTENDANCE", "threshold": "PT8H" }
+    },
+    {
+      "name": "ATTENDANCE_WEEK",
+      "period": "WEEK",
+      "emit": true,
+      "calc": { "type": "sum", "of": "ATTENDANCE" }
+    },
+    {
+      "name": "OVERTIME_DAILY_WEEK",
+      "period": "WEEK",
+      "emit": true,
+      "calc": { "type": "sum", "of": "OVERTIME_DAILY" }
+    },
+    {
+      "name": "OVERTIME_WEEKLY_GROSS",
+      "period": "WEEK",
+      "emit": true,
+      "calc": { "type": "excess", "of": "ATTENDANCE_WEEK", "threshold": "PT40H" }
+    },
+    {
+      "name": "OVERTIME_WEEKLY",
+      "period": "WEEK",
+      "calc": { "type": "subtract", "from": "OVERTIME_WEEKLY_GROSS", "minus": ["OVERTIME_DAILY_WEEK"] }
+    }
+  ]
+}

@@ -4,6 +4,9 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.StreamReadFeature;
+import com.fasterxml.jackson.core.json.JsonWriteFeature;
+import com.fasterxml.jackson.core.util.DefaultIndenter;
+import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -25,6 +28,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import timeeval.ValidationException;
 import timeeval.domain.EvaluationInput;
+import timeeval.domain.Wage;
 import timeeval.rules.RuleSet;
 
 /**
@@ -40,6 +44,7 @@ public final class Json {
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
             .enable(DeserializationFeature.FAIL_ON_NUMBERS_FOR_ENUMS)
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
+            .enable(JsonWriteFeature.ESCAPE_NON_ASCII)
             .withCoercionConfigDefaults(config -> config
                     .setCoercion(CoercionInputShape.Integer, CoercionAction.Fail)
                     .setCoercion(CoercionInputShape.Float, CoercionAction.Fail)
@@ -48,6 +53,9 @@ public final class Json {
                     .setCoercion(CoercionInputShape.String, CoercionAction.Fail)
                     .setCoercion(CoercionInputShape.EmptyString, CoercionAction.Fail))
             .build();
+
+    private static final DefaultPrettyPrinter PRETTY_PRINTER =
+            new DefaultPrettyPrinter().withArrayIndenter(DefaultIndenter.SYSTEM_LINEFEED_INSTANCE);
 
     private Json() {
     }
@@ -68,10 +76,21 @@ public final class Json {
         return parse(json, EvaluationInput.class);
     }
 
+    /** Returns the wages as an indented JSON array; non-ASCII characters are escaped. */
+    public static String writeWages(List<Wage> wages) {
+        List<WageOutput> output = wages.stream().map(WageOutput::of).toList();
+        try {
+            return MAPPER.writer(PRETTY_PRINTER).writeValueAsString(output);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("cannot serialize wages", e);
+        }
+    }
+
     private static <T> T parse(String json, Class<T> type) {
         T value;
         try {
-            value = MAPPER.readValue(json, type);
+            // Editors on Windows may prepend a UTF-8 byte order mark, which is not part of the JSON text.
+            value = MAPPER.readValue(json.startsWith("﻿") ? json.substring(1) : json, type);
         } catch (JsonProcessingException e) {
             throw translate(e);
         }
@@ -121,6 +140,18 @@ public final class Json {
             }
         }
         return text.toString();
+    }
+
+    private record PeriodOutput(String type, String start, String end) {
+    }
+
+    private record WageOutput(String name, PeriodOutput period, String amount, long minutes) {
+
+        static WageOutput of(Wage wage) {
+            PeriodOutput period = new PeriodOutput(
+                    wage.period().type().name(), wage.period().start().toString(), wage.period().end().toString());
+            return new WageOutput(wage.name(), period, wage.amount().toString(), wage.amount().toMinutes());
+        }
     }
 
     /** Accepts only ISO-8601 duration strings; numbers would otherwise be read as seconds. */
