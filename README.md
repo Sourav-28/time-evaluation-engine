@@ -167,16 +167,23 @@ Expected results: four weekly attendance totals of 45h, monthly attendance of 18
 
 ## Architecture
 
-| Package / class | Responsibility |
-|---|---|
-| `domain` | Employee data, time intervals, periods and wages |
-| `calc` | Reusable calculation blocks |
-| `rules` | Rule configuration and validation |
-| `engine` | Rule evaluation and result storage |
-| `io` | JSON reading and writing |
-| `App` | Command-line entry point |
+The application follows a modular, rule-driven architecture
+that separates employee data, business rules and calculation logic.
 
-Business policies are defined in JSON rather than hardcoded into the engine. A sealed `Calc` interface separates individual calculations from evaluation logic. Backward-only rule references prevent circular dependencies and keep execution predictable. A write-once wage ledger preserves earlier results, ensuring that weekly reconciliation cannot overwrite daily overtime. Immutable domain models and Java time types simplify validation and time arithmetic.
+![Time Evaluation Engine Architecture](docs/architecture.png)
+
+### Components
+
+| Component | Responsibility |
+|---|---|
+| App | Entry point and command-line argument handling |
+| JSON Parser | Parses and validates input and rules |
+| Domain Models | Represents attendance, schedules and periods |
+| Evaluator | Executes rules in their configured order |
+| Calculation Blocks | Performs reusable time calculations |
+| Evaluation Context | Provides access to data and previous results |
+| Wage Ledger | Stores calculated wages in memory |
+| Evaluation Result | Collects the final wages for JSON output |
 
 ## Testing
 
