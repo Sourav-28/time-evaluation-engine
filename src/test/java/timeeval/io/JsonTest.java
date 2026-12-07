@@ -92,8 +92,8 @@ class JsonTest {
 
     @Test
     void toleratesLeadingByteOrderMark() {
-        assertEquals(2, Json.parseInput("﻿" + INPUT).days().size());
-        assertEquals(1, Json.parseRules("﻿" + rulesWith(ATTENDANCE_RULE)).wages().size());
+        assertEquals(2, Json.parseInput("\uFEFF" + INPUT).days().size());
+        assertEquals(1, Json.parseRules("\uFEFF" + rulesWith(ATTENDANCE_RULE)).wages().size());
     }
 
     @Test

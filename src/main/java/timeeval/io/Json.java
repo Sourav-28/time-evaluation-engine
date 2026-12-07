@@ -90,7 +90,7 @@ public final class Json {
         T value;
         try {
             // Editors on Windows may prepend a UTF-8 byte order mark, which is not part of the JSON text.
-            value = MAPPER.readValue(json.startsWith("﻿") ? json.substring(1) : json, type);
+            value = MAPPER.readValue(json.startsWith("\uFEFF") ? json.substring(1) : json, type);
         } catch (JsonProcessingException e) {
             throw translate(e);
         }
